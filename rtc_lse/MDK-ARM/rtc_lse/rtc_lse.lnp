@@ -1,0 +1,23 @@
+--cpu Cortex-M3
+"rtc_lse\startup_stm32f103xb.o"
+"rtc_lse\main.o"
+"rtc_lse\stm32f1xx_it.o"
+"rtc_lse\stm32f1xx_hal_msp.o"
+"rtc_lse\stm32f1xx_hal_gpio_ex.o"
+"rtc_lse\stm32f1xx_hal_tim.o"
+"rtc_lse\stm32f1xx_hal_tim_ex.o"
+"rtc_lse\stm32f1xx_hal.o"
+"rtc_lse\stm32f1xx_hal_rcc.o"
+"rtc_lse\stm32f1xx_hal_rcc_ex.o"
+"rtc_lse\stm32f1xx_hal_gpio.o"
+"rtc_lse\stm32f1xx_hal_dma.o"
+"rtc_lse\stm32f1xx_hal_cortex.o"
+"rtc_lse\stm32f1xx_hal_pwr.o"
+"rtc_lse\stm32f1xx_hal_flash.o"
+"rtc_lse\stm32f1xx_hal_flash_ex.o"
+"rtc_lse\stm32f1xx_hal_exti.o"
+"rtc_lse\system_stm32f1xx.o"
+--library_type=microlib --strict --scatter "rtc_lse\rtc_lse.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "rtc_lse.map" -o rtc_lse\rtc_lse.axf

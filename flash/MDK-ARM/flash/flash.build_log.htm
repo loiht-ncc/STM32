@@ -1,0 +1,103 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: µVision V5.29.0.0
+Copyright (C) 2019 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: Loi Huynh, HTL, LIC=GMZI6-DUJR3-GKGBG-VCADZ-QZ6PD-GPWKR
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.29.0.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCC\Bin
+C Compiler:      Armcc.exe V5.06 update 6 (build 750)
+Assembler:       Armasm.exe V5.06 update 6 (build 750)
+Linker/Locator:  ArmLink.exe V5.06 update 6 (build 750)
+Library Manager: ArmAr.exe V5.06 update 6 (build 750)
+Hex Converter:   FromElf.exe V5.06 update 6 (build 750)
+CPU DLL:         SARMCM3.DLL V5.29.0.0
+Dialog DLL:      DCM.DLL V1.17.3.0
+Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.0.7.0
+Dialog DLL:      TCM.DLL V1.36.5.0
+ 
+<h2>Project:</h2>
+D:\pjcubemx\flash\MDK-ARM\flash.uvprojx
+Project File Date:  06/28/2025
+
+<h2>Output:</h2>
+*** Using Compiler 'V5.06 update 6 (build 750)', folder: 'C:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'flash'
+compiling main.c...
+../Core/Inc/flash.h(26): warning:  #1-D: last line of file ends without a newline
+  #endif 
+..\Library\liquidcrystal_i2c.h(61): warning:  #1295-D: Deprecated declaration HD44780_Clear - give arg types
+  void HD44780_Clear();
+..\Library\liquidcrystal_i2c.h(62): warning:  #1295-D: Deprecated declaration HD44780_Home - give arg types
+  void HD44780_Home();
+..\Library\liquidcrystal_i2c.h(63): warning:  #1295-D: Deprecated declaration HD44780_NoDisplay - give arg types
+  void HD44780_NoDisplay();
+..\Library\liquidcrystal_i2c.h(64): warning:  #1295-D: Deprecated declaration HD44780_Display - give arg types
+  void HD44780_Display();
+..\Library\liquidcrystal_i2c.h(65): warning:  #1295-D: Deprecated declaration HD44780_NoBlink - give arg types
+  void HD44780_NoBlink();
+..\Library\liquidcrystal_i2c.h(66): warning:  #1295-D: Deprecated declaration HD44780_Blink - give arg types
+  void HD44780_Blink();
+..\Library\liquidcrystal_i2c.h(67): warning:  #1295-D: Deprecated declaration HD44780_NoCursor - give arg types
+  void HD44780_NoCursor();
+..\Library\liquidcrystal_i2c.h(68): warning:  #1295-D: Deprecated declaration HD44780_Cursor - give arg types
+  void HD44780_Cursor();
+..\Library\liquidcrystal_i2c.h(69): warning:  #1295-D: Deprecated declaration HD44780_ScrollDisplayLeft - give arg types
+  void HD44780_ScrollDisplayLeft();
+..\Library\liquidcrystal_i2c.h(70): warning:  #1295-D: Deprecated declaration HD44780_ScrollDisplayRight - give arg types
+  void HD44780_ScrollDisplayRight();
+..\Library\liquidcrystal_i2c.h(71): warning:  #1295-D: Deprecated declaration HD44780_PrintLeft - give arg types
+  void HD44780_PrintLeft();
+..\Library\liquidcrystal_i2c.h(72): warning:  #1295-D: Deprecated declaration HD44780_PrintRight - give arg types
+  void HD44780_PrintRight();
+..\Library\liquidcrystal_i2c.h(73): warning:  #1295-D: Deprecated declaration HD44780_LeftToRight - give arg types
+  void HD44780_LeftToRight();
+..\Library\liquidcrystal_i2c.h(74): warning:  #1295-D: Deprecated declaration HD44780_RightToLeft - give arg types
+  void HD44780_RightToLeft();
+..\Library\liquidcrystal_i2c.h(75): warning:  #1295-D: Deprecated declaration HD44780_ShiftIncrement - give arg types
+  void HD44780_ShiftIncrement();
+..\Library\liquidcrystal_i2c.h(76): warning:  #1295-D: Deprecated declaration HD44780_ShiftDecrement - give arg types
+  void HD44780_ShiftDecrement();
+..\Library\liquidcrystal_i2c.h(77): warning:  #1295-D: Deprecated declaration HD44780_NoBacklight - give arg types
+  void HD44780_NoBacklight();
+..\Library\liquidcrystal_i2c.h(78): warning:  #1295-D: Deprecated declaration HD44780_Backlight - give arg types
+  void HD44780_Backlight();
+..\Library\liquidcrystal_i2c.h(79): warning:  #1295-D: Deprecated declaration HD44780_AutoScroll - give arg types
+  void HD44780_AutoScroll();
+..\Library\liquidcrystal_i2c.h(80): warning:  #1295-D: Deprecated declaration HD44780_NoAutoScroll - give arg types
+  void HD44780_NoAutoScroll();
+../Core/Src/main.c: 21 warnings, 0 errors
+linking...
+Program Size: Code=5084 RO-data=292 RW-data=40 ZI-data=1176  
+FromELF: creating hex file...
+"flash\flash.axf" - 0 Error(s), 21 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: ARM
+                http://www.keil.com/pack/ARM.CMSIS.5.7.0.pack
+                ARM.CMSIS.5.7.0
+                CMSIS (Cortex Microcontroller Software Interface Standard)
+   * Component: CORE Version: 5.4.0
+
+Package Vendor: Keil
+                https://www.keil.com/pack/Keil.STM32F1xx_DFP.2.4.1.pack
+                Keil.STM32F1xx_DFP.2.4.1
+                STMicroelectronics STM32F1 Series Device Support, Drivers and Examples
+
+<h2>Collection of Component include folders:</h2>
+  .\RTE\_flash
+  C:\Users\My PC\AppData\Local\Arm\Packs\ARM\CMSIS\5.7.0\CMSIS\Core\Include
+  C:\Users\My PC\AppData\Local\Arm\Packs\Keil\STM32F1xx_DFP\2.4.1\Device\Include
+
+<h2>Collection of Component Files used:</h2>
+
+   * Component: ARM::CMSIS:CORE:5.4.0
+Build Time Elapsed:  00:00:03
+</pre>
+</body>
+</html>

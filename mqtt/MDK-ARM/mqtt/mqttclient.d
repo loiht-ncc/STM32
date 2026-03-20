@@ -1,0 +1,13 @@
+mqtt\mqttclient.o: ..\Library\mqtt_lib\MQTTClient.c
+mqtt\mqttclient.o: ..\Library\mqtt_lib\MQTTClient.h
+mqtt\mqttclient.o: ..\Library\mqtt_lib\./MQTTPacket/src/MQTTPacket.h
+mqtt\mqttclient.o: ..\Library\mqtt_lib\./MQTTPacket/src/MQTTConnect.h
+mqtt\mqttclient.o: ..\Library\mqtt_lib\./MQTTPacket/src/MQTTPublish.h
+mqtt\mqttclient.o: ..\Library\mqtt_lib\./MQTTPacket/src/MQTTSubscribe.h
+mqtt\mqttclient.o: ..\Library\mqtt_lib\./MQTTPacket/src/MQTTUnsubscribe.h
+mqtt\mqttclient.o: ..\Library\mqtt_lib\./MQTTPacket/src/MQTTFormat.h
+mqtt\mqttclient.o: ..\Library\mqtt_lib\./MQTTPacket/src/StackTrace.h
+mqtt\mqttclient.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+mqtt\mqttclient.o: ..\Library\mqtt_lib\./MQTTPacket/src/MQTTPacket.h
+mqtt\mqttclient.o: ..\Library\mqtt_lib\mqtt_interface.h
+mqtt\mqttclient.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h

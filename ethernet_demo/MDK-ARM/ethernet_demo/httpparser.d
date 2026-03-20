@@ -1,0 +1,9 @@
+ethernet_demo\httpparser.o: ..\Library\httpParser.c
+ethernet_demo\httpparser.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+ethernet_demo\httpparser.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+ethernet_demo\httpparser.o: ..\Library\socket.h
+ethernet_demo\httpparser.o: ..\Library\wizchip_conf.h
+ethernet_demo\httpparser.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+ethernet_demo\httpparser.o: ..\Library\w5500.h
+ethernet_demo\httpparser.o: ..\Library\wizchip_conf.h
+ethernet_demo\httpparser.o: ..\Library\httpParser.h

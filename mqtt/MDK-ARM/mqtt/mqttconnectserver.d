@@ -1,0 +1,11 @@
+mqtt\mqttconnectserver.o: ..\Library\mqtt_lib\MQTTPacket\src\MQTTConnectServer.c
+mqtt\mqttconnectserver.o: ..\Library\mqtt_lib\MQTTPacket\src\StackTrace.h
+mqtt\mqttconnectserver.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+mqtt\mqttconnectserver.o: ..\Library\mqtt_lib\MQTTPacket\src\MQTTPacket.h
+mqtt\mqttconnectserver.o: ..\Library\mqtt_lib\MQTTPacket\src\MQTTConnect.h
+mqtt\mqttconnectserver.o: ..\Library\mqtt_lib\MQTTPacket\src\MQTTPublish.h
+mqtt\mqttconnectserver.o: ..\Library\mqtt_lib\MQTTPacket\src\MQTTSubscribe.h
+mqtt\mqttconnectserver.o: ..\Library\mqtt_lib\MQTTPacket\src\MQTTUnsubscribe.h
+mqtt\mqttconnectserver.o: ..\Library\mqtt_lib\MQTTPacket\src\MQTTFormat.h
+mqtt\mqttconnectserver.o: ..\Library\mqtt_lib\MQTTPacket\src\MQTTPacket.h
+mqtt\mqttconnectserver.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

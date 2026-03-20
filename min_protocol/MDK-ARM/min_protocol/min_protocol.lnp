@@ -1,0 +1,27 @@
+--cpu Cortex-M3
+"min_protocol\startup_stm32f103xb.o"
+"min_protocol\min.o"
+"min_protocol\ringbuffer.o"
+"min_protocol\uart_ring.o"
+"min_protocol\main.o"
+"min_protocol\stm32f1xx_it.o"
+"min_protocol\stm32f1xx_hal_msp.o"
+"min_protocol\stm32f1xx_hal_gpio_ex.o"
+"min_protocol\stm32f1xx_hal_tim.o"
+"min_protocol\stm32f1xx_hal_tim_ex.o"
+"min_protocol\stm32f1xx_hal_uart.o"
+"min_protocol\stm32f1xx_hal.o"
+"min_protocol\stm32f1xx_hal_rcc.o"
+"min_protocol\stm32f1xx_hal_rcc_ex.o"
+"min_protocol\stm32f1xx_hal_gpio.o"
+"min_protocol\stm32f1xx_hal_dma.o"
+"min_protocol\stm32f1xx_hal_cortex.o"
+"min_protocol\stm32f1xx_hal_pwr.o"
+"min_protocol\stm32f1xx_hal_flash.o"
+"min_protocol\stm32f1xx_hal_flash_ex.o"
+"min_protocol\stm32f1xx_hal_exti.o"
+"min_protocol\system_stm32f1xx.o"
+--library_type=microlib --strict --scatter "min_protocol\min_protocol.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "min_protocol.map" -o min_protocol\min_protocol.axf

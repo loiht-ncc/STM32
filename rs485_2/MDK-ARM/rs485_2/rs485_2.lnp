@@ -1,0 +1,26 @@
+--cpu Cortex-M3
+"rs485_2\startup_stm32f103xb.o"
+"rs485_2\modbus_crc.o"
+"rs485_2\modbusslave.o"
+"rs485_2\main.o"
+"rs485_2\stm32f1xx_it.o"
+"rs485_2\stm32f1xx_hal_msp.o"
+"rs485_2\stm32f1xx_hal_gpio_ex.o"
+"rs485_2\stm32f1xx_hal_tim.o"
+"rs485_2\stm32f1xx_hal_tim_ex.o"
+"rs485_2\stm32f1xx_hal_uart.o"
+"rs485_2\stm32f1xx_hal.o"
+"rs485_2\stm32f1xx_hal_rcc.o"
+"rs485_2\stm32f1xx_hal_rcc_ex.o"
+"rs485_2\stm32f1xx_hal_gpio.o"
+"rs485_2\stm32f1xx_hal_dma.o"
+"rs485_2\stm32f1xx_hal_cortex.o"
+"rs485_2\stm32f1xx_hal_pwr.o"
+"rs485_2\stm32f1xx_hal_flash.o"
+"rs485_2\stm32f1xx_hal_flash_ex.o"
+"rs485_2\stm32f1xx_hal_exti.o"
+"rs485_2\system_stm32f1xx.o"
+--library_type=microlib --strict --scatter "rs485_2\rs485_2.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "rs485_2.map" -o rs485_2\rs485_2.axf

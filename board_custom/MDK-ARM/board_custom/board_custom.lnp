@@ -1,0 +1,24 @@
+--cpu Cortex-M3
+"board_custom\startup_stm32f103xb.o"
+"board_custom\main.o"
+"board_custom\stm32f1xx_it.o"
+"board_custom\stm32f1xx_hal_msp.o"
+"board_custom\stm32f1xx_hal_gpio_ex.o"
+"board_custom\stm32f1xx_hal_i2c.o"
+"board_custom\stm32f1xx_hal.o"
+"board_custom\stm32f1xx_hal_rcc.o"
+"board_custom\stm32f1xx_hal_rcc_ex.o"
+"board_custom\stm32f1xx_hal_gpio.o"
+"board_custom\stm32f1xx_hal_dma.o"
+"board_custom\stm32f1xx_hal_cortex.o"
+"board_custom\stm32f1xx_hal_pwr.o"
+"board_custom\stm32f1xx_hal_flash.o"
+"board_custom\stm32f1xx_hal_flash_ex.o"
+"board_custom\stm32f1xx_hal_exti.o"
+"board_custom\stm32f1xx_hal_tim.o"
+"board_custom\stm32f1xx_hal_tim_ex.o"
+"board_custom\system_stm32f1xx.o"
+--strict --scatter "board_custom\board_custom.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "board_custom.map" -o board_custom\board_custom.axf

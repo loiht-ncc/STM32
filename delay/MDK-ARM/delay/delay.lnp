@@ -1,0 +1,23 @@
+--cpu Cortex-M3
+"delay\startup_stm32f103xb.o"
+"delay\main.o"
+"delay\stm32f1xx_it.o"
+"delay\stm32f1xx_hal_msp.o"
+"delay\stm32f1xx_hal_gpio_ex.o"
+"delay\stm32f1xx_hal_tim.o"
+"delay\stm32f1xx_hal_tim_ex.o"
+"delay\stm32f1xx_hal.o"
+"delay\stm32f1xx_hal_rcc.o"
+"delay\stm32f1xx_hal_rcc_ex.o"
+"delay\stm32f1xx_hal_gpio.o"
+"delay\stm32f1xx_hal_dma.o"
+"delay\stm32f1xx_hal_cortex.o"
+"delay\stm32f1xx_hal_pwr.o"
+"delay\stm32f1xx_hal_flash.o"
+"delay\stm32f1xx_hal_flash_ex.o"
+"delay\stm32f1xx_hal_exti.o"
+"delay\system_stm32f1xx.o"
+--library_type=microlib --strict --scatter "delay\delay.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "delay.map" -o delay\delay.axf

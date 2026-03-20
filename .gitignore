@@ -1,0 +1,8 @@
+Debug/
+Release/
+build/
+.settings/
+*.axf
+*.hex
+*.bin
+*.log

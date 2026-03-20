@@ -1,0 +1,28 @@
+--cpu Cortex-M3
+"newboard\startup_stm32f205xx.o"
+"newboard\main.o"
+"newboard\stm32f2xx_it.o"
+"newboard\stm32f2xx_hal_msp.o"
+"newboard\stm32f2xx_hal_spi.o"
+"newboard\stm32f2xx_hal.o"
+"newboard\stm32f2xx_hal_rcc.o"
+"newboard\stm32f2xx_hal_rcc_ex.o"
+"newboard\stm32f2xx_hal_cortex.o"
+"newboard\stm32f2xx_hal_flash.o"
+"newboard\stm32f2xx_hal_flash_ex.o"
+"newboard\stm32f2xx_hal_pwr.o"
+"newboard\stm32f2xx_hal_pwr_ex.o"
+"newboard\stm32f2xx_hal_gpio.o"
+"newboard\stm32f2xx_hal_dma.o"
+"newboard\stm32f2xx_hal_dma_ex.o"
+"newboard\stm32f2xx_hal_exti.o"
+"newboard\stm32f2xx_hal_tim.o"
+"newboard\stm32f2xx_hal_tim_ex.o"
+"newboard\stm32f2xx_hal_uart.o"
+"newboard\system_stm32f2xx.o"
+"newboard\spi_flash.o"
+"newboard\sim7600.o"
+--strict --scatter "newboard\newboard.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "newboard.map" -o newboard\newboard.axf

@@ -1,0 +1,9 @@
+dhcp\httpparser.o: ..\Library\httpParser.c
+dhcp\httpparser.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+dhcp\httpparser.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+dhcp\httpparser.o: ..\Library\socket.h
+dhcp\httpparser.o: ..\Library\wizchip_conf.h
+dhcp\httpparser.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+dhcp\httpparser.o: ..\Library\w5500.h
+dhcp\httpparser.o: ..\Library\wizchip_conf.h
+dhcp\httpparser.o: ..\Library\httpParser.h
