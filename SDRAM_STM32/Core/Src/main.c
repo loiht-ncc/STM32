@@ -60,8 +60,7 @@ static void MX_FMC_Init(void);
 #define SDRAM_ADDRESS_START 0xC0000000
 #define SDRAM_SIZE  0x800000
 
-uint32_t Counter __attribute__((section(".sdram_data")));
-
+__attribute__((section(".sdram_data"))) volatile uint32_t Counter = 0;
 void FMC_Init()
 {
    FMC_SDRAM_CommandTypeDef Command;
@@ -165,7 +164,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   FMC_Init();
 
-//  FMC_Test();
+  FMC_Test();
   /* USER CODE END 2 */
 
   /* Infinite loop */

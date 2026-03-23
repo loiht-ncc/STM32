@@ -1,0 +1,27 @@
+--cpu=Cortex-M4.fp.sp
+"sdram_stm32\startup_stm32f427xx.o"
+"sdram_stm32\main.o"
+"sdram_stm32\stm32f4xx_it.o"
+"sdram_stm32\stm32f4xx_hal_msp.o"
+"sdram_stm32\stm32f4xx_ll_fmc.o"
+"sdram_stm32\stm32f4xx_hal_rcc.o"
+"sdram_stm32\stm32f4xx_hal_rcc_ex.o"
+"sdram_stm32\stm32f4xx_hal_flash.o"
+"sdram_stm32\stm32f4xx_hal_flash_ex.o"
+"sdram_stm32\stm32f4xx_hal_flash_ramfunc.o"
+"sdram_stm32\stm32f4xx_hal_gpio.o"
+"sdram_stm32\stm32f4xx_hal_dma_ex.o"
+"sdram_stm32\stm32f4xx_hal_dma.o"
+"sdram_stm32\stm32f4xx_hal_pwr.o"
+"sdram_stm32\stm32f4xx_hal_pwr_ex.o"
+"sdram_stm32\stm32f4xx_hal_cortex.o"
+"sdram_stm32\stm32f4xx_hal.o"
+"sdram_stm32\stm32f4xx_hal_exti.o"
+"sdram_stm32\stm32f4xx_hal_sdram.o"
+"sdram_stm32\stm32f4xx_hal_tim.o"
+"sdram_stm32\stm32f4xx_hal_tim_ex.o"
+"sdram_stm32\system_stm32f4xx.o"
+--strict --scatter "SDRAM_STM32\SDRAM_STM32.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "SDRAM_STM32.map" -o SDRAM_STM32\SDRAM_STM32.axf
