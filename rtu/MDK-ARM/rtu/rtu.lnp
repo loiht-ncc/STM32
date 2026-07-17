@@ -1,0 +1,27 @@
+--cpu=Cortex-M4.fp.sp
+"rtu\startup_stm32f427xx.o"
+"rtu\main.o"
+"rtu\stm32f4xx_it.o"
+"rtu\stm32f4xx_hal_msp.o"
+"rtu\stm32f4xx_hal_tim.o"
+"rtu\stm32f4xx_hal_tim_ex.o"
+"rtu\stm32f4xx_hal_rcc.o"
+"rtu\stm32f4xx_hal_rcc_ex.o"
+"rtu\stm32f4xx_hal_flash.o"
+"rtu\stm32f4xx_hal_flash_ex.o"
+"rtu\stm32f4xx_hal_flash_ramfunc.o"
+"rtu\stm32f4xx_hal_gpio.o"
+"rtu\stm32f4xx_hal_dma_ex.o"
+"rtu\stm32f4xx_hal_dma.o"
+"rtu\stm32f4xx_hal_pwr.o"
+"rtu\stm32f4xx_hal_pwr_ex.o"
+"rtu\stm32f4xx_hal_cortex.o"
+"rtu\stm32f4xx_hal.o"
+"rtu\stm32f4xx_hal_exti.o"
+"rtu\stm32f4xx_hal_uart.o"
+"rtu\system_stm32f4xx.o"
+"rtu\rtu.o"
+--strict --scatter "rtu\rtu.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "rtu.map" -o rtu\rtu.axf
