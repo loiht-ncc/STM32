@@ -6,6 +6,7 @@ S_MODBUS_TRANSMITTER sModbusTransmit;
 S_MODBUS_RECEIVER sModbusReceive;
 E_MODBUS_FUNCTION eFunctionCode;
 uint8_t aModbusTransmitData[30];
+S_RECIPE sRecipe;
 char cReplyMessage[20];
 void timer1_Reload(void)
 {
@@ -462,6 +463,62 @@ void Modbus_ReadDiscreteInput(void)
     Modbus_TransmitData(aModbusTransmitData, 5 + sModbusTransmit.u16Length);
     HAL_Delay(5);
 }
+static void WriteMultipleRegister(uint16_t u16Address, uint16_t u16SetValue)
+{
+    switch (u16Address)
+    {
+        case 1:
+            sRecipe.u16Temperature = u16SetValue;
+						HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
+            break;
+				case 2:
+            sRecipe.u16Humidity = u16SetValue;
+						break;
+
+        default:
+            break;
+    }
+}
+void Modbus_WriteMultipleRegister(void)
+{
+    uint16_t u16RegAddress   = 0;
+    uint16_t u16RegValue     = 0;
+    uint16_t u16RegQuantity  = 0;
+    uint8_t  u8ByteCount     = 0;
+
+    sModbusTransmit.u8Address      = SLAVE_ADDRESS;
+    sModbusTransmit.u8FunctionCode = FUNC_WRITE_MULTIPLE_REGISTERS;
+
+    u16RegAddress = (((uint16_t)sModbusReceive.aData[0] << 8) & 0xFF00) |
+                    ((uint16_t)sModbusReceive.aData[1] & 0x00FF);
+
+    u16RegQuantity = (((uint16_t)sModbusReceive.aData[2] << 8) & 0xFF00) |
+                     ((uint16_t)sModbusReceive.aData[3] & 0x00FF);
+
+    u8ByteCount = sModbusReceive.aData[4];
+
+    for (uint8_t i = 0; i < u8ByteCount / 2; i++)
+    {
+        u16RegValue = (((uint16_t)sModbusReceive.aData[2 * i + 5] << 8) & 0xFF00) |
+                      ((uint16_t)sModbusReceive.aData[2 * i + 6] & 0x00FF);
+
+        WriteMultipleRegister(u16RegAddress + i, u16RegValue);
+
+        u16RegQuantity = u16RegQuantity - 2;
+        if (u16RegQuantity == 0)
+        {
+            break;
+        }
+    }
+	
+    sModbusTransmit.aData[0] = (uint8_t)((u16RegAddress >> 8) & 0x00FF);
+    sModbusTransmit.aData[1] = (uint8_t)(u16RegAddress & 0x00FF);
+    sModbusTransmit.aData[2] = (uint8_t)((u16RegQuantity >> 8) & 0x00FF);
+    sModbusTransmit.aData[3] = (uint8_t)(u16RegQuantity & 0x00FF);
+
+    Modbus_PackageData(&sModbusTransmit, 8, aModbusTransmitData);
+    Modbus_TransmitData(aModbusTransmitData, 8);
+}
 void Modbus_ProcessData(S_MODBUS_RECEIVER *sMBProcessData)
 {
     switch (sMBProcessData->u8Address)
@@ -492,7 +549,7 @@ void Modbus_ProcessData(S_MODBUS_RECEIVER *sMBProcessData)
 									break;
 								
 								case FUNC_WRITE_MULTIPLE_REGISTERS:
-									//Modbus_WriteMultipleRegister();
+									Modbus_WriteMultipleRegister();
 									break;
 								
 								default:

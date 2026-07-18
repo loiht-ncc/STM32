@@ -103,7 +103,12 @@ typedef struct
 	uint8_t aData[MODBUS_SERIAL_TX_BUFFER_SIZE-4];
 	uint16_t u16Length;
 }S_MODBUS_TRANSMITTER;
+typedef struct
+{
+    uint16_t u16Temperature;
+    uint16_t u16Humidity;
 
+} S_RECIPE;
 typedef enum _modbus_function
 {
 	FUNC_READ_COILS 		 = 0x01,
@@ -126,6 +131,7 @@ extern S_MODBUS_RECEIVER sModbusReceive;
 extern E_MODBUS_FUNCTION eFunctionCode;
 extern uint8_t aModbusTransmitData[30];
 extern char cReplyMessage[20];
+extern S_RECIPE sRecipe;
 uint8_t Modbus_UnpackageData(void);
 void Modbus_ProcessData(S_MODBUS_RECEIVER *sMBProcessData);
 
