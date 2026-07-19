@@ -366,29 +366,40 @@ void Modbus_ReadInputRegister(void)
 
     HAL_Delay(5);
 }
+uint16_t HoldingRegister(uint8_t i)
+{
+	switch(i)
+	{
+		case 0:
+			return sRecipe.u16Temperature;
+
+		case 1:
+			
+			return sRecipe.u16Humidity;
+
+		default:
+			return 0;
+
+	}
+
+}
 static void ReadHoldingRegister(uint16_t u16Address, uint8_t u8Quantity)
 {
-    uint16_t u16TempValue = 0x0000;
+    
+    uint16_t u16Value;
 
-    // uint16_t u16Addr = 40001 + u16Address;
+    sModbusTransmit.aData[0] = u8Quantity * 2;
 
-    switch (u16Address)
+
+    for(uint8_t i = 0; i < u8Quantity; i++)
     {
-        case 0:
-            // sModbusTransmit.aData[0] = (uint8_t)(u16Address & 0x00FF);
-            sModbusTransmit.aData[0] = u8Quantity * 2;
+        u16Value = HoldingRegister(i);
 
-            u16TempValue = (uint16_t)(rand() % 65536);
-
-            sModbusTransmit.aData[1] = (uint8_t)((u16TempValue >> 8) & 0x00FF);
-            sModbusTransmit.aData[2] = (uint8_t)(u16TempValue & 0x00FF);
-            break;
-
-        
-
-        default:
-            break;
+        sModbusTransmit.aData[1 + (i * 2)] = (uint8_t)(u16Value >> 8);      // High Byte
+        sModbusTransmit.aData[2 + (i * 2)] = (uint8_t)(u16Value & 0xFF);    // Low Byte
     }
+
+    
 }
 void Modbus_ReadHoldingRegister(void)
 {
@@ -402,9 +413,9 @@ void Modbus_ReadHoldingRegister(void)
 
     sModbusTransmit.u16Length = sModbusReceive.u16Length * 2;
 
-    u16StartAddress = ((uint16_t)sModbusReceive.aData[0] << 8) |((uint16_t)sModbusReceive.aData[1]);
+    u16StartAddress = ((uint16_t)sModbusReceive.aData[0] << 8 & 0xFF00) |((uint16_t)sModbusReceive.aData[1]& 0x00FF);
 
-    u16AIQuantity = ((uint16_t)sModbusReceive.aData[2] << 8) |((uint16_t)sModbusReceive.aData[3]);
+    u16AIQuantity = ((uint16_t)sModbusReceive.aData[2] << 8 & 0xFF00) |((uint16_t)sModbusReceive.aData[3]& 0x00FF);
 
     ReadHoldingRegister(u16StartAddress, u16AIQuantity);
 
@@ -469,9 +480,9 @@ static void WriteMultipleRegister(uint16_t u16Address, uint16_t u16SetValue)
     {
         case 1:
             sRecipe.u16Temperature = u16SetValue;
-						HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
             break;
 				case 2:
+						HAL_GPIO_WritePin(GPIOA, GPIO_PIN_1, GPIO_PIN_SET);
             sRecipe.u16Humidity = u16SetValue;
 						break;
 
@@ -504,11 +515,7 @@ void Modbus_WriteMultipleRegister(void)
 
         WriteMultipleRegister(u16RegAddress + i, u16RegValue);
 
-        u16RegQuantity = u16RegQuantity - 2;
-        if (u16RegQuantity == 0)
-        {
-            break;
-        }
+
     }
 	
     sModbusTransmit.aData[0] = (uint8_t)((u16RegAddress >> 8) & 0x00FF);
