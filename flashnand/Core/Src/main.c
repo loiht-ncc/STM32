@@ -100,9 +100,16 @@ int main(void)
 	NAND_WriteCmd(0xFF);
 	HAL_Delay(10);
 	NAND_ReadPage(1, 0, 0, rx, 4);
-	NAND_EraseBlock(1);
-	NAND_WritePage(1, 0, 0, tx, 4);
-	NAND_ReadPage(1, 0, 0, rx, 4);
+	if (NAND_EraseBlock(1) == 0)
+	{	
+		NAND_ReadPage(1, 0, 0, rx, 4);
+	}
+	
+	if (NAND_WritePage(1, 0, 0, tx, 4)== 0)
+	{	
+		NAND_ReadPage(1, 0, 0, rx, 4);
+	}
+	
 		
 	
 

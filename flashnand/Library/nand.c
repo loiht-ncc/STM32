@@ -193,7 +193,7 @@ uint8_t NAND_ReadPage(uint16_t block,
 
     NAND_NCE(1);
     NAND_Data_Mode_Output(); 
-
+	
     return 0; 
 }
 
@@ -235,7 +235,11 @@ uint8_t NAND_WritePage(uint16_t block,
     NAND_WriteCmd(0x10); 
     
     NAND_WaitBusy(); 
-
+		uint8_t status = NAND_ReadStatus();
+		if(status & 0x01)
+		{
+				return 1;       // Program Fail
+		}
     return 0;
 }
 uint8_t NAND_EraseBlock(uint16_t block_num) {
@@ -249,8 +253,13 @@ uint8_t NAND_EraseBlock(uint16_t block_num) {
 
     NAND_WriteCmd(0xD0); 
     NAND_WaitBusy(); 
-
-    return 0;
+	
+		uint8_t status = NAND_ReadStatus();
+		if(status & 0x01)
+		{
+				return 1;       // Program Fail
+		}
+    return 0;	
 }
 uint8_t NAND_ReadStatus(void) {
     uint8_t status = 0;
